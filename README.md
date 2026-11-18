@@ -22,6 +22,13 @@ and see every matching event from Scout IQ by day; tap + to save one to your Eve
 | Rotate a key | Update the GitHub secret, then Actions → deploy → Run workflow. |
 | Change the parsing model | `OPENAI_MODEL` in `wrangler.toml`. |
 
+## Legal pages
+
+`public/terms.html`, `public/privacy.html`, `public/cookies.html` → search.eventrrr.com/terms, /privacy, /cookies, linked from
+the footer of every page. Operator: LVT8 Technical LLC. Contacts: support@, privacy@ (privacy and cookies), terms@ eventrrr.com.
+If what Search stores changes (a new local-storage key, a new provider, analytics), update privacy.html and cookies.html.
+Search activity is kept 12 months (`supabase/retention.sql`).
+
 ## Live check (nightly)
 
 `tests/live/check.mjs` tests the live site the way the Agent Test Protocol v2 does, minus the judgment calls: every

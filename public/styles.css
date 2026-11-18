@@ -360,3 +360,29 @@ svg.i, .go svg, .clear svg { fill: none; stroke: currentColor; stroke-width: 1.6
 .mopt.soon { color: var(--muted); cursor: default; }
 .mopt.soon:hover { background: none; }
 .soon-tag { margin-left: auto; font-size: 11px; color: var(--muted); }
+
+/* Footer: legal links on every page */
+.site-foot { margin: 48px auto 0; padding: 20px 20px 32px; max-width: 1440px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.site-foot nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.site-foot a { color: var(--muted); text-decoration: none; }
+.site-foot a:hover { color: var(--ink); text-decoration: underline; }
+.site-foot p { margin: 0; }
+
+/* Terms, Privacy, Cookies pages */
+.legal-back { font-size: 13px; color: var(--muted); text-decoration: none; }
+.legal-back:hover { color: var(--ink); }
+.legal { max-width: 720px; margin: 0 auto; padding: 40px 20px 24px; color: var(--body); font-size: 15px; line-height: 1.6; }
+.legal-eyebrow { margin: 0 0 6px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.legal h1 { margin: 0; color: var(--ink); font-size: 32px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
+.legal-date { margin: 8px 0 20px; font-size: 13px; color: var(--muted); }
+.legal-lead { font-size: 17px; color: var(--ink); }
+.legal h2 { margin: 32px 0 8px; color: var(--ink); font-size: 18px; font-weight: 500; }
+.legal p, .legal ul { margin: 0 0 12px; }
+.legal ul { padding-left: 20px; }
+.legal li { margin-bottom: 6px; }
+.legal a { color: var(--ink); }
+.legal code { font-family: var(--mono); font-size: 13px; }
+.legal-table { overflow-x: auto; margin: 4px 0 14px; }
+.legal table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.legal th, .legal td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.legal th { color: var(--ink); font-weight: 500; background: var(--soft); }
