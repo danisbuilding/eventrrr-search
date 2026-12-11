@@ -7,3 +7,10 @@ compatibility_date = "2026-11-01"
 SCOUT_IQ_URL = "https://tlwyhxvytmhpcgrismsz.supabase.co"
 OPENAI_MODEL = "gpt-4.1-mini"  # 1.5 s median vs 6.6 s for gpt-5-nano; see README "Speed"
 # Secrets (set by the deploy workflow from GitHub secrets): OPENAI_API_KEY, SCOUT_IQ_PUBLISHABLE_KEY
+
+# Gossip for Eventrrr Search: the owner's usage counts (lib/gossip.js, gossip/schema.sql).
+# Also bound read-only to danisbuilding-site as EVENTRRR_SEARCH_DB, for Gossip Center.
+[[d1_databases]]
+binding = "GOSSIP_DB"
+database_name = "eventrrr-search-gossip"
+database_id = "a1d6581a-2f15-46f4-83fe-940ed3b3d648"

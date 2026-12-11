@@ -58,3 +58,11 @@ jobs:
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "content-type: application/json" \
             --data "{\"name\":\"$DOMAIN\"}" | head -c 600; echo
           echo "DNS: CNAME search → $PROJECT.pages.dev at Spaceship"
+
+      - name: Attach gossip-eventrrr-search.danisbuilding.cc (idempotent)
+        if: steps.check.outputs.ok == 'true'
+        run: |
+          curl -sS -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT/domains" \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "content-type: application/json" \
+            --data '{"name":"gossip-eventrrr-search.danisbuilding.cc"}' | head -c 600; echo
+          echo "DNS: CNAME gossip-eventrrr-search → $PROJECT.pages.dev in the danisbuilding.cc zone; behind Cloudflare Access"

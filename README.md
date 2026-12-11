@@ -22,6 +22,23 @@ and see every matching event from Scout IQ by day; tap + to save one to your Eve
 | Rotate a key | Update the GitHub secret, then Actions → deploy → Run workflow. |
 | Change the parsing model | `OPENAI_MODEL` in `wrangler.toml`. |
 
+## Gossip (usage counts)
+
+**gossip-eventrrr-search.danisbuilding.cc**, behind the Cloudflare Access app "Gossip danisbuilding + Center" (DP only).
+Tabs: Overview, Searches, Reach, Speed, Log. Gossip Center reads the same database for its Eventrrr Search tile.
+
+| Part | Where |
+| --- | --- |
+| Database | D1 `eventrrr-search-gossip`, bound as `GOSSIP_DB` in `wrangler.toml`; tables in `gossip/schema.sql` |
+| Collection | `public/g.js` → `/api/hit` (views, sign-in opens, Web Vitals); `/api/search` and `/api/log` file each search and open/add/link/more; `functions/_middleware.js` counts /api answers |
+| Dashboard | `gossip/dashboard.html` → `node tools/build-gossip-page.mjs` → `lib/gossip-page.js`; figures in `lib/gossip.js` (`gossipStats`) |
+| Host split | `functions/_middleware.js`: the Gossip host serves only the dashboard and `/stats`, after checking the Access token |
+| Leave a browser out | search.eventrrr.com/count sets the `es_uncounted` cookie. Test mode (`?test=1`) and bots are never counted |
+| Counting date | `COUNTING_FROM` in `lib/gossip.js`; keep danisbuilding-site `lib/eventrrr-search.js` in step |
+
+Stored: hashed visitor ids, page kinds, referring site, country, and per search only labels (when, first category, city,
+keyword used / matched nothing, result count, time). Never keywords, titles, IPs or account details.
+
 ## Legal pages
 
 `public/terms.html`, `public/privacy.html`, `public/cookies.html` → search.eventrrr.com/terms, /privacy, /cookies, linked from
