@@ -175,6 +175,7 @@ footer{padding:0 48px 40px;display:flex;flex-wrap:wrap;gap:18px;align-items:cent
 
   const WHEN = { today: "Today", tonight: "Tonight", tomorrow: "Tomorrow", weekend: "This weekend", nextweek: "Next week", any: "Next 2 weeks", custom: "Custom dates", "old link": "Old ?q= link", sentence: "Typed sentence" };
   const CITY = { cdmx: "Mexico City", nyc: "New York", dallas: "Dallas", lisbon: "Lisbon" };
+  const TOOL = { list_public_events: "Looked for events", list_cities: "Checked cities" };
   const catName = (c) => (!c ? "All categories" : c === "several" ? "Several categories" : c.replace(/(^|\s|&)\S/g, (m) => m.toUpperCase()));
   const KIND = {
     search: (r) => `Search · ${WHEN[r.detail] || r.detail || "?"}${r.cat ? " · " + catName(r.cat) : ""}${r.kw === 2 ? " · keyword matched nothing" : r.kw === 1 ? " · keyword" : ""} · ${num(r.results)} ${r.results === 1 ? "event" : "events"}${r.city && r.city !== "cdmx" ? " · " + (CITY[r.city] || r.city) : ""}`,
@@ -218,7 +219,8 @@ footer{padding:0 48px 40px;display:flex;flex-wrap:wrap;gap:18px;align-items:cent
       const s = d.searches;
       return `<section>${searchTiles(d)}
         <div class="row">${list("What (first category picked)", s.byCat, (x) => catName(x.cat), (x) => (x.zero ? `${x.zero} empty` : ""))}${list("When", s.byWhen, (x) => WHEN[x.when] || x.when)}</div>
-        <div class="row">${daily("Daily", d.series, "searches", "opens", "bars searches · line event opens", C.blue)}${list("City", s.byCity, (x) => CITY[x.city] || x.city || "Unknown")}</div></section>`;
+        <div class="row">${daily("Daily", d.series, "searches", "opens", "bars searches · line event opens", C.blue)}${list("City", s.byCity, (x) => CITY[x.city] || x.city || "Unknown")}</div>
+        <div class="row">${list("Calls from AI agents (not counted above)", d.agents.byTool, (x) => TOOL[x.tool] || x.tool, (x) => (x.errors ? `${x.errors} failed` : ""))}</div></section>`;
     },
     Reach: (d) => {
       const r = d.reach;

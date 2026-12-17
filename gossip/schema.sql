@@ -41,3 +41,15 @@ CREATE TABLE IF NOT EXISTS gossip_activity (
 );
 CREATE INDEX IF NOT EXISTS idx_gossip_activity_at ON gossip_activity(at);
 CREATE INDEX IF NOT EXISTS idx_gossip_activity_kind ON gossip_activity(kind, at);
+
+-- Calls from AI agents through search.eventrrr.com/mcp (JBond), per day, tool and outcome.
+-- Counts and time only: never what was searched for, results or addresses. Kept apart from gossip_activity,
+-- so the figures about people stay about people.
+CREATE TABLE IF NOT EXISTS agent_calls (
+  day  TEXT NOT NULL,          -- YYYY-MM-DD, UTC
+  tool TEXT NOT NULL,          -- list_public_events | list_cities
+  ok   INTEGER NOT NULL,       -- 1 = succeeded, 0 = returned an error
+  n    INTEGER NOT NULL DEFAULT 0,
+  ms   INTEGER NOT NULL DEFAULT 0,  -- summed handler time
+  PRIMARY KEY (day, tool, ok)
+) WITHOUT ROWID;

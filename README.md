@@ -8,6 +8,7 @@ and see every matching event from Scout IQ by day; tap + to save one to your Eve
 | Screens | `public/` (plain HTML/CSS/JS, no build step) |
 | Search API | `functions/api/search.js` → `lib/` (Cloudflare Pages Functions) |
 | Event data | Scout IQ Supabase, via `supabase/search.sql` (`search_events`, `search_meta`, query log) |
+| AI agents | `functions/mcp.js` → `lib/jbond.js` + `lib/search.js`, at search.eventrrr.com/mcp |
 | Saving | Eventrrr Supabase, via `add_from_search` (see `docs/bolt-add-from-search-prompt.md`) |
 | Deploy | `.github/workflows/deploy.yml` on every push to `main` |
 | Nightly check | `.github/workflows/check.yml` |
@@ -38,6 +39,27 @@ Tabs: Overview, Searches, Reach, Speed, Log. Gossip Center reads the same databa
 
 Stored: hashed visitor ids, page kinds, referring site, country, and per search only labels (when, first category, city,
 keyword used / matched nothing, result count, time). Never keywords, titles, IPs or account details.
+
+## For AI agents (MCP)
+
+`https://search.eventrrr.com/mcp` is a remote MCP server, so a person's AI agent can look for events without opening the
+site. It's a JBond instance ([house rules](https://claude.ai/artifact/SPqD5eJraZ7twxzd1K1JDs)). To use it in Claude, add
+the URL as a custom connector; there's no sign-in.
+
+| Tool | What it does |
+| --- | --- |
+| `list_public_events` | The page's own filters (when or dates, categories, keyword, price, time of day, setting, kids, ongoing, city), up to 50 events a page, and `search_link`, which opens the same search on the site |
+| `list_cities` | Cities covered, cities coming soon, and when listings were last updated |
+
+- `lib/jbond.js` is the shared core, copied unchanged from danisbuilding/bringest. App code lives only in `functions/mcp.js`.
+- Both tools are read-only and go through `search()` in `lib/search.js`, so a filter change there reaches agents too. A new
+  filter on the page also needs adding to the tool and to `searchLink`.
+- A city that isn't live is refused, rather than falling back to Mexico City. Setting `cities.search_status` to `live`
+  opens it to agents with no code change, but the descriptions in `functions/mcp.js` name Mexico City: update them then.
+- Own throttle bucket (120 a minute per address). Agents' searches aren't written to the query log.
+- Each call is counted in `agent_calls` (day, tool, outcome, count, time). Gossip shows them on the Searches tab,
+  separate from people's searches.
+- Saving isn't offered: it needs an Eventrrr login.
 
 ## Legal pages
 
