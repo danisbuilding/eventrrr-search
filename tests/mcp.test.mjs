@@ -115,6 +115,12 @@ test('filters reach Scout IQ as the page sends them, and the link carries them b
     ['weekend', 'jazz', 'free', 'evening', 'outdoor', '1', 'show']);
 });
 
+test('nothing an agent reads before searching ties the app to one city', async () => {
+  const a = agent();
+  const seen = JSON.stringify([(await a.rpc('initialize', {})).body, (await a.rpc('tools/list')).body]);
+  assert.ok(!/mexico|cdmx|roma\b/i.test(seen));
+});
+
 test('the category list in the tool is the one search accepts', () => {
   assert.deepEqual(tools[0].inputSchema.properties.categories.items.enum, CATEGORIES);
 });

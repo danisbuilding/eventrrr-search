@@ -55,7 +55,7 @@ the URL as a custom connector; there's no sign-in.
 - Both tools are read-only and go through `search()` in `lib/search.js`, so a filter change there reaches agents too. A new
   filter on the page also needs adding to the tool and to `searchLink`.
 - A city that isn't live is refused, rather than falling back to Mexico City. Setting `cities.search_status` to `live`
-  opens it to agents with no code change, but the descriptions in `functions/mcp.js` name Mexico City: update them then.
+  opens it to agents with no code change. The descriptions in `functions/mcp.js` name no city, so keep it that way.
 - Own throttle bucket (120 a minute per address). Agents' searches aren't written to the query log.
 - Each call is counted in `agent_calls` (day, tool, outcome, count, time). Gossip shows them on the Searches tab,
   separate from people's searches.
